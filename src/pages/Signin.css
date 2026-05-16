@@ -1,0 +1,49 @@
+.reset-password {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 350px;
+  height: 300px;  
+  position: fixed;
+  /* display: none; */
+  scale: 0;
+}
+
+.close {
+  color: black;
+  font-size: 25px;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: red;
+  font-size: 30px;
+  transform: rotate(5deg);
+  transition: 0.3s;
+}
+
+.reset-email {
+  font-size: 15px;
+  margin-top: 25px;
+}
+
+.show-reset-form {
+  /* display: flex; */
+  scale: 1;
+  transition: 0.5;
+}
+
+.reset-pass {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #0ea5e9 !important;
+  cursor: pointer;
+  text-align: center;
+}
+
+.reset-pass:hover {
+  text-decoration: underline;
+}
