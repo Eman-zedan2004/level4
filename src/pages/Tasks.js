@@ -1,7 +1,7 @@
 import Header from "../components/Header";
 import { Helmet } from 'react-helmet-async';
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/Config';
 import Footer from "components/Footer";
@@ -68,12 +68,14 @@ export default function Tasks() {
             <section className="tasks-wrapper">
               <section className="flex all-task">
                 <article dir="auto" className="flex one-task">
-                  <h2>New Task</h2>
-                  <ul>
-                    <li>Sub Task1</li>
-                    <li>Sub Task2</li>
-                  </ul>
-                  <p className="time">a day ago</p>
+                  <Link to="/edit-task">
+                    <h2>New Task</h2>
+                    <ul>
+                      <li>Sub Task1</li>
+                      <li>Sub Task2</li>
+                    </ul>
+                    <p className="time">a day ago</p>
+                  </Link>
                 </article>
                 <article dir="auto" className="flex one-task">
                   <h2>New Task</h2>
