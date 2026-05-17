@@ -18,9 +18,9 @@ html {
 *:after {
   box-sizing: inherit;
 }
-body {
+/* body {
   padding-bottom: 80px;
-}
+} */
 
 /* ================= HERO SECTION ================= */
 .hero-section {

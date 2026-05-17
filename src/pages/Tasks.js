@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/Config';
 import Footer from "components/Footer";
+// @ts-ignore
+import  './Tasks.css';
 
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
@@ -49,8 +51,65 @@ export default function Tasks() {
           <title>Tasks Page</title>
         </Helmet>
         <Header />
-        <main>
-
+        <main className="task">
+          <section className="flex layout">
+            {/* filtered data */}
+            <section className="flex btns">
+              <select id="options">
+                <option value="">All Tasks</option>
+                <option value="">Completed</option>
+                <option value="">Not Completed</option>
+              </select>
+                <button>Newest first</button>
+                <button>Oldest first</button>
+                <button className="add-button">Add Task <i className="fas fa-plus"></i></button>
+            </section>
+            {/* all tasks */}
+            <section className="tasks-wrapper">
+              <section className="flex all-task">
+                <article dir="auto" className="flex one-task">
+                  <h2>New Task</h2>
+                  <ul>
+                    <li>Sub Task1</li>
+                    <li>Sub Task2</li>
+                  </ul>
+                  <p className="time">a day ago</p>
+                </article>
+                <article dir="auto" className="flex one-task">
+                  <h2>New Task</h2>
+                  <ul>
+                    <li>Sub Task1</li>
+                    <li>Sub Task2</li>
+                  </ul>
+                  <p className="time">a day ago</p>
+                </article>
+                <article dir="auto" className="flex one-task">
+                  <h2>New Task</h2>
+                  <ul>
+                    <li>Sub Task1</li>
+                    <li>Sub Task2</li>
+                  </ul>
+                  <p className="time">a day ago</p>
+                </article>
+                <article dir="auto" className="flex one-task">
+                  <h2>New Task</h2>
+                  <ul>
+                    <li>Sub Task1</li>
+                    <li>Sub Task2</li>
+                  </ul>
+                  <p className="time">a day ago</p> 
+                </article>
+                <article dir="auto" className="flex one-task">
+                  <h2>تاسك جديدة</h2>
+                  <ul>
+                    <li>تاسك 1</li>
+                    <li>تاسك 2</li>
+                  </ul>
+                  <p className="time-ar">قبل خمس دقائق</p> 
+                </article>
+              </section>
+            </section>
+          </section>
         </main>
         <Footer />
         </>

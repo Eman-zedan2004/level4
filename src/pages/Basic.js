@@ -24,14 +24,16 @@ export default function Basic() {
     }
   });
 
-  const deleteBTN = (eo) => {
-    deleteUser(user)
-      .then(() => {
-        console.log("User deleted");
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+  const deleteBTN = () => {
+    if(user){
+      deleteUser(user)
+        .then(() => {
+          console.log("User deleted");
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }
   };
 
   if (loading) {
@@ -51,7 +53,7 @@ export default function Basic() {
       <div>
         <Header />
         <main>
-          <p>Error: {error}</p>
+          <p>Error: {error.message}</p>
         </main>
         <Footer />
       </div>

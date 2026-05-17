@@ -1,0 +1,80 @@
+.task .layout {
+  align-items: stretch;
+} 
+
+/* filtered data */
+.task .btns {
+  flex-direction: column;
+  gap: 15px;
+  margin: 80px;
+}
+
+.task .btns button {
+  background-color: #19a8e3;
+  padding: 10px 8px;
+  font-size: 14px;
+  border-radius: 5px;
+  border: none;
+  margin-right: 15px;
+}
+
+.task .btns button:hover {
+  background-color: #11729c;
+  font-size: 15px;
+}
+
+.task .btns select {
+  background-color: #19a8e3;
+  padding: 10px 8px;
+  font-size: 14px;
+  border-radius: 5px;
+  border: none;
+  margin-right: 15px;
+}
+
+/* all tasks */
+.task .all-task {
+  flex-wrap: wrap;
+}
+
+.task .all-task .one-task {
+  border: 3px solid #19a8e3;
+  margin: 30px 30px;
+  width: 280px;
+  height: 150px;
+  border-radius: 8px;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.task .all-task .one-task:hover {
+  border: 4px solid white;
+  border-left: 5px solid white;
+}
+
+.task .all-task .one-task h2 {
+  font-size: 22px;
+}
+
+.task .all-task .one-task li {
+  list-style-position: inside;
+  list-style-type: circle;
+  font-size: 15px;
+  text-align: start;
+  margin: 0px 30px;
+}
+
+.task .all-task .one-task .time {
+  font-size: 12px;
+  text-align: right;
+  margin-right: 15px;
+}
+
+.task .all-task .one-task .time-ar {
+  font-size: 12px;
+  text-align: left;
+  margin-left: 15px;
+}
+
