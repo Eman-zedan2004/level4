@@ -91,3 +91,10 @@
   display: flex;
   gap: 10px;
 }
+
+.task-model li {
+  color: black;
+  list-style-type: disc;
+  list-style-position: inside;
+  margin-bottom: 1px;
+}

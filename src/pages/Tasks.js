@@ -12,6 +12,13 @@ import Model from "shared/Model";
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
   const [showModel, setShowModel] = useState(false);
+  const [array, setArray] = useState([]);
+  const [subTask, setSubTask] = useState("");
+  const addBTN = () => {
+    array.push(subTask);
+    setSubTask("");
+  }
+
   let navigate = useNavigate();
 
   useEffect(() => {
@@ -76,11 +83,20 @@ export default function Tasks() {
                     <div className="task-model">
                       <input type="text" placeholder="task" required />
                       <div className="sub-task">
-                        <input type="text" placeholder="sub task" required />
+                        <input onChange={(eo) => {
+                          setSubTask(eo.target.value);
+                        }} 
+                        type="text" placeholder="sub task" value={subTask} required 
+                        />
                         <button onClick={(eo) => {
                           eo.preventDefault();
+                          addBTN();
                         }}>add</button>
                       </div>
+                      {array.map((item) => (
+                        <li>{item}</li>
+                      )
+                      )}
                       <button onClick={(eo) => {
                         eo.preventDefault();
                       }}>submit</button>
