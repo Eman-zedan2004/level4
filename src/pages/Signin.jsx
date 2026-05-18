@@ -15,7 +15,7 @@ export default function Signin() {
   const [error, setError] = useState(false);
   const [messageError, setMessageError] = useState("");
   const [reset, setReset] = useState(false);
-  const [showForm, setShowForm] = useState("");
+  const [showModel, setShowModel] = useState(false);
   const [resetPassword, setResetPassword] = useState("");
   let navigate = useNavigate();
 
@@ -113,40 +113,44 @@ export default function Signin() {
           <p
             className="reset-pass"
             onClick={() => {
-              setShowForm("show-reset-form");
+              setShowModel(true);
             }}>
             reset password
           </p>
         </form>
 
-        <form className={`reset-password ${showForm}`}>
-          <div
-            className="close"
-            onClick={() => {
-              setShowForm("");
-            }}>X</div>
-
-          <input
-            onChange={(eo) => {
-              setResetPassword(eo.target.value);
-            }}
-            type="email"
-            placeholder="Email"
-            required/>
-
-          <button
-            onClick={(eo) => {
-              resetPassBTN(eo);
-            }}>
-            Reset Password
-          </button>
-
-          {reset && (
-            <p className="reset-email">
-              please check your email to reset password
-            </p>
-          )}
-        </form>
+        {showModel &&         
+        <div className="parent-model">
+          <form className={`model`}>
+            <div
+              className="close"
+              onClick={() => {
+                setShowModel(false);
+              }}>X</div>
+  
+            <input
+              onChange={(eo) => {
+                setResetPassword(eo.target.value);
+              }}
+              type="email"
+              placeholder="Email"
+              required/>
+  
+            <button
+              onClick={(eo) => {
+                resetPassBTN(eo);
+              }}>
+              Reset Password
+            </button>
+  
+            {reset && (
+              <p className="reset-email">
+                please check your email to reset password
+              </p>
+            )}
+          </form>
+        </div>  
+        }
 
       </main>
 
