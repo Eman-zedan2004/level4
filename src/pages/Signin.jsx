@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { sendPasswordResetEmail } from "firebase/auth";
 import "./Signin.css";
+import Model from "shared/Model";
 
 export default function Signin() {
   const [email, setEmail] = useState("");
@@ -67,6 +68,10 @@ export default function Signin() {
       });
   };
 
+  const closeModel = () => {
+    setShowModel(false);
+  }
+
   return (
     <div>
 
@@ -119,38 +124,7 @@ export default function Signin() {
           </p>
         </form>
 
-        {showModel &&         
-        <div className="parent-model">
-          <form className={`model`}>
-            <div
-              className="close"
-              onClick={() => {
-                setShowModel(false);
-              }}>X</div>
-  
-            <input
-              onChange={(eo) => {
-                setResetPassword(eo.target.value);
-              }}
-              type="email"
-              placeholder="Email"
-              required/>
-  
-            <button
-              onClick={(eo) => {
-                resetPassBTN(eo);
-              }}>
-              Reset Password
-            </button>
-  
-            {reset && (
-              <p className="reset-email">
-                please check your email to reset password
-              </p>
-            )}
-          </form>
-        </div>  
-        }
+        {showModel &&  <Model closeModel={closeModel} />}
 
       </main>
 
