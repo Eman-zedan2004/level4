@@ -87,7 +87,7 @@
   gap: 12px;
 }
 
-.sub-task {
+.task-model .sub-task {
   display: flex;
   gap: 10px;
 }
