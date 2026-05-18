@@ -3,11 +3,12 @@ import { Helmet } from 'react-helmet-async';
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuthState } from 'react-firebase-hooks/auth';
-import { auth } from '../firebase/Config';
+import { auth, db } from '../firebase/Config';
 import Footer from "components/Footer";
 // @ts-ignore
 import  './Tasks.css';
 import Model from "shared/Model";
+import { doc, setDoc } from "firebase/firestore";
 
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
@@ -97,8 +98,15 @@ export default function Tasks() {
                         <li>{item}</li>
                       )
                       )}
-                      <button onClick={(eo) => {
+                      <button onClick={async (eo) => {
                         eo.preventDefault();
+                        await setDoc(doc(db, "Malak", "test123"), {
+                        userName: "Malak",
+                        age: 24,
+                        married: false,
+                        websites: ["react.dev", "react.com"]
+                        });
+                        console.log("done");
                       }}>submit</button>
                     </div>
                     </Model>
