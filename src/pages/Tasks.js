@@ -71,7 +71,23 @@ export default function Tasks() {
                 <button onClick={() => {
                   setShowModel(true);
                 }} className="add-button">Add Task <i className="fas fa-plus"></i></button>
-                {showModel && <Model closeModel={closeModel} />}
+                {showModel &&  (
+                  <Model closeModel={closeModel}>
+                    <div className="task-model">
+                      <input type="text" placeholder="task" required />
+                      <div className="sub-task">
+                        <input type="text" placeholder="sub task" required />
+                        <button onClick={(eo) => {
+                          eo.preventDefault();
+                        }}>add</button>
+                      </div>
+                      <button onClick={(eo) => {
+                        eo.preventDefault();
+                      }}>submit</button>
+                    </div>
+                    </Model>
+                  )
+                }
             </section>
             {/* all tasks */}
             <section className="tasks-wrapper">

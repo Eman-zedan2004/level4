@@ -1,4 +1,4 @@
-export default function Model ({closeModel}) {
+export default function Model ({closeModel, children}) {
   return (
     <div className="parent-model">
       <form className={`model`}>
@@ -7,27 +7,7 @@ export default function Model ({closeModel}) {
           onClick={() => {
             closeModel();
           }}>X</div>
-
-        {/* <input
-          onChange={(eo) => {
-            setResetPassword(eo.target.value);
-          }}
-          type="email"
-          placeholder="Email"
-          required/>
-
-        <button
-          onClick={(eo) => {
-            resetPassBTN(eo);
-          }}>
-          Reset Password
-        </button>
-
-        {reset && (
-          <p className="reset-email">
-            please check your email to reset password
-          </p>
-        )} */}
+        {children}
       </form>
     </div> 
   );

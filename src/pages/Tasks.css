@@ -80,3 +80,14 @@
   margin-left: 15px;
 }
 
+/* task model */
+.task-model {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sub-task {
+  display: flex;
+  gap: 10px;
+}

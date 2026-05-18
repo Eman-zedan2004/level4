@@ -124,7 +124,29 @@ export default function Signin() {
           </p>
         </form>
 
-        {showModel &&  <Model closeModel={closeModel} />}
+        {showModel &&  
+        (<Model closeModel={closeModel}>
+          <input
+          onChange={(eo) => {
+            setResetPassword(eo.target.value);
+          }}
+          type="email"
+          placeholder="Email"
+          required/>
+
+        <button
+          onClick={(eo) => {
+            resetPassBTN(eo);
+          }}>
+          Reset Password
+        </button>
+
+        {reset && (
+          <p className="reset-email">
+            please check your email to reset password
+          </p>
+        )} 
+        </Model>)}
 
       </main>
 
