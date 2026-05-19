@@ -15,6 +15,7 @@ export default function Tasks() {
   const [showModel, setShowModel] = useState(false);
   const [array, setArray] = useState([]);
   const [subTask, setSubTask] = useState("");
+  const [title, setTitle] = useState("");
   const addBTN = () => {
     array.push(subTask);
     setSubTask("");
@@ -82,7 +83,9 @@ export default function Tasks() {
                 {showModel &&  (
                   <Model closeModel={closeModel}>
                     <div className="task-model">
-                      <input type="text" placeholder="task" required />
+                      <input onChange={(eo) => {
+                        setTitle(eo.target.value);
+                      }} type="text" placeholder="task" required />
                       <div className="sub-task">
                         <input onChange={(eo) => {
                           setSubTask(eo.target.value);
@@ -100,11 +103,11 @@ export default function Tasks() {
                       )}
                       <button onClick={async (eo) => {
                         eo.preventDefault();
-                        await setDoc(doc(db, "Malak", "test123"), {
-                        userName: "Malak",
-                        age: 24,
-                        married: false,
-                        websites: ["react.dev", "react.com"]
+                        const idTask = new Date().getTime();
+                        await setDoc(doc(db, "Eman", `${idTask}`), {
+                          id: idTask,
+                          titleTask: title,
+                          detials: array
                         });
                         console.log("done");
                       }}>submit</button>
