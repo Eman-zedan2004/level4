@@ -85,7 +85,7 @@ export default function Tasks() {
                     <div className="task-model">
                       <input onChange={(eo) => {
                         setTitle(eo.target.value);
-                      }} type="text" placeholder="task" required />
+                      }} type="text" placeholder="task" required value={title}/>
                       <div className="sub-task">
                         <input onChange={(eo) => {
                           setSubTask(eo.target.value);
@@ -104,11 +104,13 @@ export default function Tasks() {
                       <button onClick={async (eo) => {
                         eo.preventDefault();
                         const idTask = new Date().getTime();
-                        await setDoc(doc(db, "Eman", `${idTask}`), {
+                        await setDoc(doc(db, user.uid, `${idTask}`), {
                           id: idTask,
                           titleTask: title,
                           detials: array
                         });
+                        setArray([]);
+                        setTitle("");
                         console.log("done");
                       }}>submit</button>
                     </div>
