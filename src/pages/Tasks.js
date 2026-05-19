@@ -18,6 +18,7 @@ export default function Tasks() {
   const [subTask, setSubTask] = useState("");
   const [title, setTitle] = useState("");
   const [showLoading, setShowLoading] = useState(false);
+  const [showMessage, setShowMessage] = useState(false);
   const addBTN = () => {
     array.push(subTask);
     setSubTask("");
@@ -116,6 +117,10 @@ export default function Tasks() {
                         setArray([]);
                         setTitle("");
                         setShowModel(false);
+                        setShowMessage(true);
+                        setTimeout(() => {
+                          setShowMessage(false);
+                        }, 5000)
                         console.log("done");
                       }}>
                         {showLoading? <ReactLoading type={"spokes"} color={"white"} height={20} width={20} /> : "Submit"}
@@ -124,6 +129,7 @@ export default function Tasks() {
                     </Model>
                   )
                 }
+                <p className="success-massege" style={{right: showMessage? "10vw" : "100vw"}}>Task added successfully <i className="fa-solid fa-check"></i></p>
             </section>
             {/* all tasks */}
             <section className="tasks-wrapper">
