@@ -21,7 +21,9 @@ export default function Tasks() {
 
   const addBTN = (eo) => {
     eo.preventDefault();
-    array.push(subTask);
+    if(!array.includes(subTask)){
+      array.push(subTask);
+    }
     setSubTask("");
   };
 
@@ -41,6 +43,7 @@ export default function Tasks() {
       id: idTask,
       titleTask: title,
       detials: array,
+      completed: false,
     });
     setShowLoading(false);
     setArray([]);
@@ -51,6 +54,12 @@ export default function Tasks() {
       setShowMessage(false);
     }, 5000);
     console.log("done");
+  };
+
+  const closeModel = () => {
+    setShowModel(false);
+    setTitle("");
+    setArray([]);
   };
 
   let navigate = useNavigate();
@@ -89,10 +98,6 @@ export default function Tasks() {
       </div>
     );
   }
-
-  const closeModel = () => {
-    setShowModel(false);
-  };
 
   if (user) {
     if (user.emailVerified) {
