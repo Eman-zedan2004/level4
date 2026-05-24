@@ -4,7 +4,7 @@ import { db } from "../firebase/Config";
 import Header from "components/Header";
 import Footer from "components/Footer";
 
-export default function TitleSection({user}) {
+export default function TitleSection({user, id}) {
   const [value, loading, error] = useCollection(collection(db, user.uid));
 
   if (loading) {

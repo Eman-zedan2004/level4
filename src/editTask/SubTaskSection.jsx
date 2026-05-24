@@ -4,7 +4,7 @@ import { db } from "../firebase/Config";
 import Header from "components/Header";
 import Footer from "components/Footer";
 
-export default function SubTaskSection({user}) {
+export default function SubTaskSection({user, id}) {
   const [value, loading, error] = useCollection(collection(db, user.uid));
 
   if (loading) {
