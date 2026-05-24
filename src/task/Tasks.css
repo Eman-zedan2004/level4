@@ -48,6 +48,7 @@
   justify-content: center;
   text-align: center;
   gap: 10px;
+  position: relative;
 }
 
 .task .all-task .one-task:hover {
@@ -70,8 +71,11 @@
 
 .task .all-task .one-task .time {
   font-size: 12px;
-  text-align: right;
-  margin-right: 15px;
+  /* text-align: right;
+  margin-right: 15px; */
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
 }
 
 .task .all-task .one-task .time-ar {
