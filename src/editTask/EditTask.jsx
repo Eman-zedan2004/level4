@@ -3,54 +3,58 @@ import Header from "components/Header";
 import { Helmet } from "react-helmet-async";
 // @ts-ignore
 import './EditTask.css';
+import { useAuthState } from "react-firebase-hooks/auth";
+import { auth } from "../firebase/Config";
+import TitleSection from "./TitleSection";
+import SubTaskSection from "./SubTaskSection";
+import ButtonSection from "./ButtonSection";
 
 export default function EditTask () {
-  return (
-    <div>
-      <Helmet>
-        <title>Home Page</title>
-      </Helmet>
-      <Header />
-      <div className="edit-task">
-        {/* title */}
-        <section className="title center">
-          <h1>
-            <input value={"React.js"} className="title-input center" type="text" />
-            <i className="fas fa-edit"></i>
-          </h1>
-        </section>
-        {/* sub task */}
-        <section className="sub-task mtt">
-          <div className="parent-time">
-            <p className="time">Created: 10 days ago</p>
-            <div>
-              <input id="checkbox" type="checkbox" />
-              <label htmlFor="checkbox">Completed</label>
-            </div>
-          </div>
-
-          <ul>
-            <li className="card-task flex">
-              <p>Sub Task 1</p>
-              <i className="fas fa-trash"></i>
-            </li>
-            <li className="card-task flex">
-              <p>Sub Task 2</p>
-              <i className="fas fa-trash"></i>
-            </li>
-          </ul>
-        </section>
-        {/* buttons */}
-        <section className="center mtt">
-          <button className="add-more-btn">Add more <i className="fas fa-plus"></i></button>
-          <div>
-            <button className="delete-btn">Delete Task</button>
-          </div>
-        </section>
+  const [user, loading, error] = useAuthState(auth);
+  if (loading) {
+    return (
+      <div>
+        <Header />
+        <main>
+          <p>Loading...</p>
+        </main>
+        <Footer />
       </div>
-      <Footer />
-    </div>
-  );
+    );
+  }
+
+  if (error) {
+    return (
+      <div>
+        <Header />
+        <main>
+          <p>Error: {error.message}</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+  if (user) {
+    if (user.emailVerified) {
+      return (
+        <div>
+          <Helmet>
+            <title>Home Page</title>
+          </Helmet>
+          <Header />
+          <div className="edit-task">
+            {/* title */}
+              <TitleSection user={user} />
+            {/* sub task */}
+              <SubTaskSection user={user} />
+            {/* buttons */}
+              <ButtonSection user={user} />
+          </div>
+          <Footer />
+        </div>
+      );
+    }
+  }
 }
 
 

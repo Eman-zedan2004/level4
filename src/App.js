@@ -38,8 +38,8 @@ const router = createBrowserRouter([
     element: <Tasks />,
   },
   {
-    path: "/edit-task",
-    element: <EditTask />
+    path: "/edit-task/:id",
+    element: <EditTask />,
   },
   {
     path: "*",
