@@ -67,6 +67,10 @@
   color: #475569;
 }
 
+.light .edit-task .moment-time{
+  color: #475569;
+}
+
 .edit-task .parent-time > div {
   display: flex;
   align-items: center;
@@ -180,6 +184,7 @@
   border-radius: 5px;
   cursor: pointer;
   margin-top: 20px;
+  margin-bottom: 100px;
 }
 
 .edit-task .delete-btn:hover {
@@ -193,5 +198,8 @@
 .light .edit-task .delete-btn:hover {
   background-color: #b91c1c;
 }
+
+
+
 
 
