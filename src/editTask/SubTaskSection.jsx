@@ -4,7 +4,12 @@ import { doc } from "firebase/firestore";
 import { db } from "../firebase/Config";
 import Moment from "react-moment";
 
-export default function SubTaskSection({ user, id, completeCheckbox }) {
+export default function SubTaskSection({
+  user,
+  id,
+  completeCheckbox,
+  trashIcon,
+}) {
   const [value, loading, error] = useDocument(doc(db, user.uid, id));
 
   if (loading) {
@@ -52,7 +57,12 @@ export default function SubTaskSection({ user, id, completeCheckbox }) {
             return (
               <li className="card-task flex">
                 <p>{item}</p>
-                <i className="fas fa-trash"></i>
+                <i
+                  onClick={() => {
+                    trashIcon(item);
+                  }}
+                  className="fas fa-trash"
+                ></i>
               </li>
             );
           })}

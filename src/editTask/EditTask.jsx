@@ -9,7 +9,7 @@ import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonSection from "./ButtonSection";
 import { useParams } from "react-router";
-import { doc, updateDoc } from "firebase/firestore";
+import { arrayRemove, doc, updateDoc } from "firebase/firestore";
 import { db } from "../firebase/Config";
 
 export default function EditTask() {
@@ -34,7 +34,11 @@ export default function EditTask() {
     }
   };
 
-  const trashIcon = (eo) => {};
+  const trashIcon = async (item) => {
+    await updateDoc(doc(db, user.uid, stringId), {
+      detials: arrayRemove(item),
+    });
+  };
 
   const addMoreBTN = (eo) => {};
 
@@ -79,6 +83,7 @@ export default function EditTask() {
               user={user}
               id={stringId}
               completeCheckbox={completeCheckbox}
+              trashIcon={trashIcon}
             />
             {/* buttons */}
             <ButtonSection user={user} id={stringId} />
