@@ -1,18 +1,33 @@
 import Footer from "components/Footer";
 import Header from "components/Header";
 import { Helmet } from "react-helmet-async";
-// @ts-ignore
-import './EditTask.css';
+import "./EditTask.css";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
 import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonSection from "./ButtonSection";
 import { useParams } from "react-router";
+import { doc, updateDoc } from "firebase/firestore";
+import { db } from "../firebase/Config";
 
-export default function EditTask () {
+export default function EditTask() {
   const [user, loading, error] = useAuthState(auth);
-  let {stringId} = useParams();
+  let { stringId } = useParams();
+
+  const titleInput = async (eo) => {
+    await updateDoc(doc(db, user.uid, stringId), {
+      titleTask: eo.target.value,
+    });
+  };
+
+  const completeCheckbox = (eo) => {};
+
+  const trashIcon = (eo) => {};
+
+  const addMoreBTN = (eo) => {};
+
+  const deleteBTN = (eo) => {};
 
   if (loading) {
     return (
@@ -47,11 +62,11 @@ export default function EditTask () {
           <Header />
           <div className="edit-task">
             {/* title */}
-              <TitleSection user={user} id={stringId} />
+            <TitleSection user={user} id={stringId} titleInput={titleInput} />
             {/* sub task */}
-              <SubTaskSection user={user} id={stringId} />
+            <SubTaskSection user={user} id={stringId} />
             {/* buttons */}
-              <ButtonSection user={user} id={stringId} />
+            <ButtonSection user={user} id={stringId} />
           </div>
           <Footer />
         </div>
@@ -59,5 +74,3 @@ export default function EditTask () {
     }
   }
 }
-
-
