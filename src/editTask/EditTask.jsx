@@ -1,3 +1,4 @@
+// @ts-nocheck
 import Footer from "components/Footer";
 import Header from "components/Header";
 import { Helmet } from "react-helmet-async";
@@ -21,7 +22,17 @@ export default function EditTask() {
     });
   };
 
-  const completeCheckbox = (eo) => {};
+  const completeCheckbox = async (eo) => {
+    if (eo.target.checked) {
+      await updateDoc(doc(db, user.uid, stringId), {
+        completed: true,
+      });
+    } else {
+      await updateDoc(doc(db, user.uid, stringId), {
+        completed: false,
+      });
+    }
+  };
 
   const trashIcon = (eo) => {};
 
@@ -64,7 +75,11 @@ export default function EditTask() {
             {/* title */}
             <TitleSection user={user} id={stringId} titleInput={titleInput} />
             {/* sub task */}
-            <SubTaskSection user={user} id={stringId} />
+            <SubTaskSection
+              user={user}
+              id={stringId}
+              completeCheckbox={completeCheckbox}
+            />
             {/* buttons */}
             <ButtonSection user={user} id={stringId} />
           </div>
