@@ -33,7 +33,7 @@ export default function SubTaskSection({user, id}) {
         <div className="parent-time">
           <p className="time">Created: <Moment className="moment-time" fromNow date={value.data().id} /></p>
           <div>
-            <input id="checkbox" type="checkbox" />
+            <input id="checkbox" checked={value.data().completed} type="checkbox" />
             <label htmlFor="checkbox">Completed</label>
           </div>
         </div>
