@@ -33,13 +33,10 @@ export default function ButtonSection({user, id}) {
   }
 
   return (
-    <section className="center mtt">
-      <button className="add-more-btn">
-        Add more <i className="fas fa-plus"></i>
-      </button>
+    <div className="center mtt">
       <div>
         <button className="delete-btn">Delete Task</button>
       </div>
-    </section>
+    </div>
   );
 }

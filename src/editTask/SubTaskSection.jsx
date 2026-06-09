@@ -1,8 +1,9 @@
 // @ts-nocheck
 import { useDocument } from "react-firebase-hooks/firestore";
-import { doc } from "firebase/firestore";
 import { db } from "../firebase/Config";
 import Moment from "react-moment";
+import { useState } from "react";
+import { arrayUnion, doc, updateDoc } from "firebase/firestore";
 
 export default function SubTaskSection({
   user,
@@ -11,6 +12,8 @@ export default function SubTaskSection({
   trashIcon,
 }) {
   const [value, loading, error] = useDocument(doc(db, user.uid, id));
+  const [showAddTask, setShowAddTask] = useState(false);
+  const [subTask, setSubTask] = useState("");
 
   if (loading) {
     return (
@@ -67,6 +70,51 @@ export default function SubTaskSection({
             );
           })}
         </ul>
+
+        {showAddTask && (
+          <div className="add-new-task">
+            <input
+              onChange={(eo) => {
+                setSubTask(eo.target.value);
+              }}
+              className="add-task"
+              type="text"
+              value={subTask}
+            />
+            <button
+              className="cancel"
+              onClick={() => {
+                setShowAddTask(false);
+              }}
+            >
+              Cancel
+            </button>
+            <button
+              className="add"
+              onClick={async () => {
+                const subTasks = subTask;
+                setSubTask("");
+                setShowAddTask(false);
+                await updateDoc(doc(db, user.uid, id), {
+                  detials: arrayUnion(subTasks),
+                });
+              }}
+            >
+              Add
+            </button>
+          </div>
+        )}
+
+        <div className="center mtt">
+          <button
+            className="add-more-btn"
+            onClick={() => {
+              setShowAddTask(true);
+            }}
+          >
+            Add more <i className="fas fa-plus"></i>
+          </button>
+        </div>
       </section>
     );
   }
