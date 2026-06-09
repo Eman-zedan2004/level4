@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Link } from "react-router-dom";
 import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
@@ -29,6 +30,8 @@ export default function AllTaskSection ({user}) {
     console.log(value.docs.length);
     return (
       <section className="flex all-task">
+        {value.docs.length === 0 && 
+        <h1>Congratulation! You have completed your Tasks</h1>}
         {value.docs.map((item) => {
           return ( 
             <article key={item.id} dir="auto" className="flex one-task">
