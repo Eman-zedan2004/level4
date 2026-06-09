@@ -33,7 +33,8 @@ export default function TitleSection({ user, id, titleInput }) {
       <section className="title center">
         <h1>
           <input
-            ref={inputElement} 
+            ref={inputElement}  
+            style={{textDecoration:value.data().completed ? "line-through double red" : null}}
             value={value.data().titleTask}
             className="title-input center"
             type="text"
