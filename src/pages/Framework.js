@@ -1,20 +1,21 @@
 import Content from "../components/Content";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from "react-helmet-async";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuthState } from 'react-firebase-hooks/auth';
-import { auth } from '../firebase/Config';
+import { useAuthState } from "react-firebase-hooks/auth";
+import { auth } from "../firebase/Config";
 
 export default function Framework() {
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
 
   useEffect(() => {
-    if(!user && !loading){
-    navigate("/")
+    if (!user && !loading) {
+      navigate("/");
     }
+    // @ts-ignore
     if (!user.emailVerified) {
       navigate("/");
     }
@@ -24,7 +25,9 @@ export default function Framework() {
     return (
       <div>
         <Header />
-        <main><p>Loading...</p></main>
+        <main>
+          <p>Loading...</p>
+        </main>
         <Footer />
       </div>
     );
@@ -34,7 +37,9 @@ export default function Framework() {
     return (
       <div>
         <Header />
-        <main><p>Error: {error}</p></main>
+        <main>
+          <p>Error: {error.message}</p>
+        </main>
         <Footer />
       </div>
     );
@@ -44,12 +49,12 @@ export default function Framework() {
     if (user.emailVerified) {
       return (
         <>
-        <Helmet>
-          <title>Framework Page</title>
-        </Helmet>
-        <Header />
-        <Content data="Framework"/>
-        <Footer />
+          <Helmet>
+            <title>Framework Page</title>
+          </Helmet>
+          <Header />
+          <Content data="Framework"/>
+          <Footer />
         </>
       );
     }

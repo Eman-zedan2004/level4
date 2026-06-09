@@ -63,6 +63,10 @@
   margin: 0;
 }
 
+.edit-task .moment-time {
+  color: rgb(164, 213, 255);
+}
+
 .light .edit-task .time {
   color: #475569;
 }
