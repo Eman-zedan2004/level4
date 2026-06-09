@@ -72,7 +72,7 @@ export default function SubTaskSection({
         </ul>
 
         {showAddTask && (
-          <div className="add-new-task">
+          <form style={{flexDirection: "row"}} className="add-new-task">
             <input
               onChange={(eo) => {
                 setSubTask(eo.target.value);
@@ -82,16 +82,9 @@ export default function SubTaskSection({
               value={subTask}
             />
             <button
-              className="cancel"
-              onClick={() => {
-                setShowAddTask(false);
-              }}
-            >
-              Cancel
-            </button>
-            <button
               className="add"
-              onClick={async () => {
+              onClick={async (eo) => {
+                eo.preventDefault();
                 const subTasks = subTask;
                 setSubTask("");
                 setShowAddTask(false);
@@ -102,7 +95,16 @@ export default function SubTaskSection({
             >
               Add
             </button>
-          </div>
+            <button
+              className="cancel"
+              onClick={(eo) => {
+                eo.preventDefault();
+                setShowAddTask(false);
+              }}
+            >
+              Cancel
+            </button>
+          </form>
         )}
 
         <div className="center mtt">
