@@ -11,10 +11,15 @@ import ButtonSection from "./ButtonSection";
 import { useParams } from "react-router";
 import { arrayRemove, doc, updateDoc } from "firebase/firestore";
 import { db } from "../firebase/Config";
+import { deleteDoc } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 export default function EditTask() {
   const [user, loading, error] = useAuthState(auth);
+  const [showData, setShowData] = useState(false);
   let { stringId } = useParams();
+  let navigate = useNavigate();
 
   const titleInput = async (eo) => {
     await updateDoc(doc(db, user.uid, stringId), {
@@ -42,7 +47,11 @@ export default function EditTask() {
 
   const addMoreBTN = (eo) => {};
 
-  const deleteBTN = (eo) => {};
+  const deleteBTN = async () => {
+    setShowData(true);
+    await deleteDoc(doc(db, user.uid, stringId));
+    navigate("/Tasks");
+  };
 
   if (loading) {
     return (
@@ -75,19 +84,25 @@ export default function EditTask() {
             <title>Home Page</title>
           </Helmet>
           <Header />
-          <div className="edit-task">
-            {/* title */}
-            <TitleSection user={user} id={stringId} titleInput={titleInput} />
-            {/* sub task */}
-            <SubTaskSection
-              user={user}
-              id={stringId}
-              completeCheckbox={completeCheckbox}
-              trashIcon={trashIcon}
-            />
-            {/* buttons */}
-            <ButtonSection user={user} id={stringId} />
-          </div>
+          {showData ? (
+            <main>
+              <p>Waiting deleting...</p>
+            </main>
+          ) : (
+            <div className="edit-task">
+              {/* title */}
+              <TitleSection user={user} id={stringId} titleInput={titleInput} />
+              {/* sub task */}
+              <SubTaskSection
+                user={user}
+                id={stringId}
+                completeCheckbox={completeCheckbox}
+                trashIcon={trashIcon}
+              />
+              {/* buttons */}
+              <ButtonSection user={user} id={stringId} deleteBTN={deleteBTN} />
+            </div>
+          )}
           <Footer />
         </div>
       );
