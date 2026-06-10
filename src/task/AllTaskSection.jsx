@@ -8,9 +8,18 @@ import { useState } from "react";
 
 export default function AllTaskSection({ user }) {
   // const [order, setOrder] = useState("asc");
-  const [data, setData] = useState(
-    query(collection(db, user.uid), orderBy("id")),
+  const allTask = query(collection(db, user.uid), orderBy("id"));
+  const completedTask = query(
+    collection(db, user.uid),
+    where("completed", "==", true),
   );
+  const notCompletedTask = query(
+    collection(db, user.uid),
+    where("completed", "==", false),
+  );
+  const descOrder = query(collection(db, user.uid), orderBy("id", "desc"));
+  const ascOrder = query(collection(db, user.uid), orderBy("id", "asc"));
+  const [data, setData] = useState(allTask);
   const [value, loading, error] = useCollection(data);
   const [fullOpacity, setFullOpacity] = useState(false);
   const [selectedValue, setSelectedValue] = useState("a");
@@ -42,24 +51,15 @@ export default function AllTaskSection({ user }) {
             value={selectedValue}
             onChange={(eo) => {
               if (eo.target.value === "a") {
+                setFullOpacity(false);
                 setSelectedValue("a");
-                setData(query(collection(db, user.uid), orderBy("id", "desc")));
+                setData(allTask);
               } else if (eo.target.value === "b") {
                 setSelectedValue("b");
-                setData(
-                  query(
-                    collection(db, user.uid),
-                    where("completed", "==", true),
-                  ),
-                );
+                setData(completedTask);
               } else if (eo.target.value === "c") {
                 setSelectedValue("c");
-                setData(
-                  query(
-                    collection(db, user.uid),
-                    where("completed", "==", false),
-                  ),
-                );
+                setData(notCompletedTask);
               }
             }}
             id="options"
@@ -74,9 +74,7 @@ export default function AllTaskSection({ user }) {
                 style={{ opacity: fullOpacity ? 1 : 0.5 }}
                 onClick={() => {
                   setFullOpacity(true);
-                  setData(
-                    query(collection(db, user.uid), orderBy("id", "desc")),
-                  );
+                  setData(descOrder);
                 }}
               >
                 Newest first
@@ -85,9 +83,7 @@ export default function AllTaskSection({ user }) {
                 style={{ opacity: fullOpacity ? 0.5 : 1 }}
                 onClick={() => {
                   setFullOpacity(false);
-                  setData(
-                    query(collection(db, user.uid), orderBy("id", "asc")),
-                  );
+                  setData(ascOrder);
                 }}
               >
                 Oldest first
