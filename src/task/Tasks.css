@@ -1,7 +1,3 @@
-.task {
-  min-height: calc(100vh - 160px);
-}
-
 .task .layout {
   align-items: stretch;
   flex-direction: column;

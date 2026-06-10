@@ -1,16 +1,19 @@
 // @ts-nocheck
 import { Link } from "react-router-dom";
 import { useCollection } from "react-firebase-hooks/firestore";
-import { collection, orderBy, query } from "firebase/firestore";
+import { collection, orderBy, query, where } from "firebase/firestore";
 import { db } from "../firebase/Config";
 import Moment from "react-moment";
 import { useState } from "react";
 
 export default function AllTaskSection({ user }) {
   // const [order, setOrder] = useState("asc");
-  const [data, setData] = useState(query(collection(db, user.uid), orderBy("id")));
+  const [data, setData] = useState(
+    query(collection(db, user.uid), orderBy("id")),
+  );
   const [value, loading, error] = useCollection(data);
   const [fullOpacity, setFullOpacity] = useState(false);
+  const [selectedValue, setSelectedValue] = useState("a");
 
   if (loading) {
     return (
@@ -35,21 +38,54 @@ export default function AllTaskSection({ user }) {
     return (
       <div>
         <section className="flex btns">
-          <select id="options">
-            <option value="">All Tasks</option>
-            <option value="">Completed</option>
-            <option value="">Not Completed</option>
+          <select
+            value={selectedValue}
+            onChange={(eo) => {
+              if (eo.target.value === "a") {
+                setSelectedValue("a");
+                setData(query(collection(db, user.uid), orderBy("id", "desc")));
+              } else if (eo.target.value === "b") {
+                setSelectedValue("b");
+                setData(
+                  query(
+                    collection(db, user.uid),
+                    where("completed", "==", true),
+                  ),
+                );
+              } else if (eo.target.value === "c") {
+                setSelectedValue("c");
+                setData(
+                  query(
+                    collection(db, user.uid),
+                    where("completed", "==", false),
+                  ),
+                );
+              }
+            }}
+            id="options"
+          >
+            <option value="a">All Tasks</option>
+            <option value="b">Completed</option>
+            <option value="c">Not Completed</option>
           </select>
-          <button style={{opacity: fullOpacity? 1 : 0.5}}
-          onClick={() => {
-            setFullOpacity(true);
-            setData(query(collection(db, user.uid), orderBy("id", "desc")));
-          }}>Newest first</button>
-          <button style={{opacity: fullOpacity? 0.5 : 1}}
-          onClick={() => {
-            setFullOpacity(false);
-            setData(query(collection(db, user.uid), orderBy("id", "asc")))
-          }}>Oldest first</button>
+          <button
+            style={{ opacity: fullOpacity ? 1 : 0.5 }}
+            onClick={() => {
+              setFullOpacity(true);
+              setData(query(collection(db, user.uid), orderBy("id", "desc")));
+            }}
+          >
+            Newest first
+          </button>
+          <button
+            style={{ opacity: fullOpacity ? 0.5 : 1 }}
+            onClick={() => {
+              setFullOpacity(false);
+              setData(query(collection(db, user.uid), orderBy("id", "asc")));
+            }}
+          >
+            Oldest first
+          </button>
         </section>
 
         <section className="flex all-task">
