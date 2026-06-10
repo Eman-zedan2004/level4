@@ -1,3 +1,4 @@
+// @ts-nocheck
 import Header from "../components/Header";
 import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
@@ -22,7 +23,7 @@ export default function Tasks() {
 
   const addBTN = (eo) => {
     eo.preventDefault();
-    if(!array.includes(subTask)){
+    if (!array.includes(subTask)) {
       array.push(subTask);
     }
     setSubTask("");
@@ -110,15 +111,13 @@ export default function Tasks() {
           <Header />
           <main className="task">
             <section className="flex layout">
-              {/* filtered data */}
-              <section className="flex btns">
-                <select id="options">
-                  <option value="">All Tasks</option>
-                  <option value="">Completed</option>
-                  <option value="">Not Completed</option>
-                </select>
-                <button>Newest first</button>
-                <button>Oldest first</button>
+
+              {/* all tasks */}
+              <section className="tasks-wrapper">
+                <AllTaskSection user={user} />
+              </section>
+
+              <section className="add-btn-section">
                 <button
                   onClick={() => {
                     setShowModel(true);
@@ -147,10 +146,7 @@ export default function Tasks() {
                   Task added successfully <i className="fa-solid fa-check"></i>
                 </p>
               </section>
-              {/* all tasks */}
-              <section className="tasks-wrapper">
-                <AllTaskSection user={user} />
-              </section>
+              
             </section>
           </main>
           <Footer />
