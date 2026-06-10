@@ -68,24 +68,32 @@ export default function AllTaskSection({ user }) {
             <option value="b">Completed</option>
             <option value="c">Not Completed</option>
           </select>
-          <button
-            style={{ opacity: fullOpacity ? 1 : 0.5 }}
-            onClick={() => {
-              setFullOpacity(true);
-              setData(query(collection(db, user.uid), orderBy("id", "desc")));
-            }}
-          >
-            Newest first
-          </button>
-          <button
-            style={{ opacity: fullOpacity ? 0.5 : 1 }}
-            onClick={() => {
-              setFullOpacity(false);
-              setData(query(collection(db, user.uid), orderBy("id", "asc")));
-            }}
-          >
-            Oldest first
-          </button>
+          {selectedValue === "a" && (
+            <div className="btn">
+              <button
+                style={{ opacity: fullOpacity ? 1 : 0.5 }}
+                onClick={() => {
+                  setFullOpacity(true);
+                  setData(
+                    query(collection(db, user.uid), orderBy("id", "desc")),
+                  );
+                }}
+              >
+                Newest first
+              </button>
+              <button
+                style={{ opacity: fullOpacity ? 0.5 : 1 }}
+                onClick={() => {
+                  setFullOpacity(false);
+                  setData(
+                    query(collection(db, user.uid), orderBy("id", "asc")),
+                  );
+                }}
+              >
+                Oldest first
+              </button>
+            </div>
+          )}
         </section>
 
         <section className="flex all-task">
