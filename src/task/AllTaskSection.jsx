@@ -94,7 +94,7 @@ export default function AllTaskSection({ user }) {
 
         <section className="flex all-task">
           {value.docs.length === 0 && (
-            <h1>Congratulation! You have completed your Tasks</h1>
+            <h1 className="cong-message">Congratulation! You have completed your Tasks</h1>
           )}
           {value.docs.map((item) => {
             return (

@@ -163,3 +163,7 @@
   flex-direction: column;
   justify-content: center;
 }
+
+.light .all-task .cong-message {
+  color: black;
+}

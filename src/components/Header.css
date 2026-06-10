@@ -33,3 +33,43 @@ h1 {
 .signout {
   all: unset;
 }
+
+ul.drop-menu {
+  display: none;
+  border: 2px solid black;
+  position: absolute;
+  top: 60px;
+  width: 90px;
+  background-color: white;
+  border-radius: 3px;
+}
+
+li.lang:hover {
+  cursor: pointer;
+}
+
+li.lang:hover ul.drop-menu {
+  display: block;
+}
+
+ul.drop-menu li {
+  padding: 5px;
+  color: black;
+  text-align: start;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+  transition: 0.3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+ul.drop-menu li:hover {
+  font-size: 15px;
+  cursor: pointer;
+  background-color: #f8f9fa;
+}
+
+ul.drop-menu .fa-check {
+  color: black;
+}
