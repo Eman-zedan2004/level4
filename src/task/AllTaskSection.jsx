@@ -104,7 +104,7 @@ export default function AllTaskSection({ user }) {
                   <ul>
                     {item.data().detials.map((item, index) => {
                       if (index < 2) {
-                        return <li>{item}</li>;
+                        return <li key={index}>{item}</li>;
                       } else {
                         return false;
                       }

@@ -56,9 +56,9 @@ export default function SubTaskSection({
         </div>
 
         <ul>
-          {value.data().detials.map((item) => {
+          {value.data().detials.map((item, index) => {
             return (
-              <li className="card-task flex">
+              <li key={index} className="card-task flex">
                 <p>{item}</p>
                 <i
                   onClick={() => {
@@ -87,10 +87,11 @@ export default function SubTaskSection({
                 eo.preventDefault();
                 const subTasks = subTask;
                 setSubTask("");
-                setShowAddTask(false);
+                if (subTasks.trim() === "") return;
                 await updateDoc(doc(db, user.uid, id), {
                   detials: arrayUnion(subTasks),
                 });
+                setShowAddTask(false);
               }}
             >
               Add
