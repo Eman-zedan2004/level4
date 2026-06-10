@@ -58,7 +58,7 @@ ul.drop-menu li {
   text-align: start;
   border-bottom: 1px solid rgba(0, 0, 0, 0.2);
   font-size: 14px;
-  transition: 0.3;
+  transition: 0.3s;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -67,9 +67,9 @@ ul.drop-menu li {
 ul.drop-menu li:hover {
   font-size: 15px;
   cursor: pointer;
-  background-color: #f8f9fa;
+  background-color: #f0f0f0;
 }
 
-ul.drop-menu .fa-check {
+.fa-check {
   color: black;
 }
