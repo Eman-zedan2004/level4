@@ -65,7 +65,6 @@
 .task .all-task {
   flex-wrap: wrap;
   justify-content: center;
-  margin: 0 auto;
 }
 
 .task .all-task .one-task {
