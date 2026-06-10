@@ -4,11 +4,12 @@ import { useCollection } from "react-firebase-hooks/firestore";
 import { collection, orderBy, query } from "firebase/firestore";
 import { db } from "../firebase/Config";
 import Moment from "react-moment";
+import { useState } from "react";
 
 export default function AllTaskSection({ user }) {
-  const [value, loading, error] = useCollection(
-    query(collection(db, user.uid), orderBy("id")),
-  );
+  // const [order, setOrder] = useState("asc");
+  const [data, setData] = useState(query(collection(db, user.uid), orderBy("id")));
+  const [value, loading, error] = useCollection(data);
 
   if (loading) {
     return (
@@ -38,8 +39,12 @@ export default function AllTaskSection({ user }) {
             <option value="">Completed</option>
             <option value="">Not Completed</option>
           </select>
-          <button>Newest first</button>
-          <button>Oldest first</button>
+          <button onClick={() => {
+            setData(query(collection(db, user.uid), orderBy("id", "desc")));
+          }}>Newest first</button>
+          <button onClick={() => {
+            setData(query(collection(db, user.uid), orderBy("id", "asc")))
+          }}>Oldest first</button>
         </section>
 
         <section className="flex all-task">
