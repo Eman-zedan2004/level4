@@ -1,8 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
-// @ts-ignore
 import "./Header.css";
 import { FaRegSun, FaRegMoon } from "react-icons/fa6";
-// @ts-ignore
 import "../theme.css";
 import { useContext } from "react";
 import Data from "../context/Data";
@@ -81,13 +79,13 @@ export default function Header() {
         {user && (
           <li className="main-list">
             <NavLink className="main-link" to="/Tasks">
-              {t('task')}
+              {t('tasks')}
             </NavLink>
           </li>
         )}
 
         <li className="main-list lang">
-          <p>{t('lang')}</p>
+          <p className="lang">{t('lang')}</p>
           <ul className="drop-menu">
             <li onClick={() => {
               i18n.changeLanguage("en");

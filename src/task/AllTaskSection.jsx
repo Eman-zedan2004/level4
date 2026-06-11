@@ -1,13 +1,14 @@
-// @ts-nocheck
 import { Link } from "react-router-dom";
 import { useCollection } from "react-firebase-hooks/firestore";
 import { collection, orderBy, query, where } from "firebase/firestore";
 import { db } from "../firebase/Config";
 import Moment from "react-moment";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function AllTaskSection({ user }) {
   // const [order, setOrder] = useState("asc");
+  const { t } = useTranslation();
   const allTask = query(collection(db, user.uid), orderBy("id"));
   const completedTask = query(
     collection(db, user.uid),
@@ -64,9 +65,9 @@ export default function AllTaskSection({ user }) {
             }}
             id="options"
           >
-            <option value="a">All Tasks</option>
-            <option value="b">Completed</option>
-            <option value="c">Not Completed</option>
+            <option value="a">{t('allTasks')}</option>
+            <option value="b">{t('completed')}</option>
+            <option value="c">{t('notcompleted')}</option>
           </select>
           {selectedValue === "a" && (
             <div className="btn">
@@ -77,7 +78,7 @@ export default function AllTaskSection({ user }) {
                   setData(descOrder);
                 }}
               >
-                Newest first
+                {t('newest')}
               </button>
               <button
                 style={{ opacity: fullOpacity ? 0.5 : 1 }}
@@ -86,7 +87,7 @@ export default function AllTaskSection({ user }) {
                   setData(ascOrder);
                 }}
               >
-                Oldest first
+                {t('oldest')}
               </button>
             </div>
           )}
@@ -94,7 +95,7 @@ export default function AllTaskSection({ user }) {
 
         <section className="flex all-task">
           {value.docs.length === 0 && (
-            <h1 className="cong-message">Congratulation! You have completed your Tasks</h1>
+            <h1 className="cong-message">{t('congmessage')}</h1>
           )}
           {value.docs.map((item) => {
             return (

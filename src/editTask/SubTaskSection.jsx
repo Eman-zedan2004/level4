@@ -4,6 +4,7 @@ import { db } from "../firebase/Config";
 import Moment from "react-moment";
 import { useState } from "react";
 import { arrayUnion, doc, updateDoc } from "firebase/firestore";
+import { useTranslation } from "react-i18next";
 
 export default function SubTaskSection({
   user,
@@ -14,6 +15,7 @@ export default function SubTaskSection({
   const [value, loading, error] = useDocument(doc(db, user.uid, id));
   const [showAddTask, setShowAddTask] = useState(false);
   const [subTask, setSubTask] = useState("");
+  const { t } = useTranslation();
 
   if (loading) {
     return (
@@ -39,7 +41,7 @@ export default function SubTaskSection({
       <section className="sub-task mtt">
         <div className="parent-time">
           <p className="time">
-            Created:{" "}
+            {t('created')}:{" "}
             <Moment className="moment-time" fromNow date={value.data().id} />
           </p>
           <div>
@@ -51,7 +53,7 @@ export default function SubTaskSection({
               checked={value.data().completed}
               type="checkbox"
             />
-            <label htmlFor="checkbox">Completed</label>
+            <label htmlFor="checkbox">{t('completed')}</label>
           </div>
         </div>
 
@@ -94,7 +96,7 @@ export default function SubTaskSection({
                 setShowAddTask(false);
               }}
             >
-              Add
+              {t('add')}
             </button>
             <button
               className="cancel"
@@ -103,7 +105,7 @@ export default function SubTaskSection({
                 setShowAddTask(false);
               }}
             >
-              Cancel
+              {t('cancel')}
             </button>
           </form>
         )}
@@ -115,7 +117,7 @@ export default function SubTaskSection({
               setShowAddTask(true);
             }}
           >
-            Add more <i className="fas fa-plus"></i>
+            {t('addmore')} <i className="fas fa-plus"></i>
           </button>
         </div>
       </section>

@@ -9,6 +9,7 @@ import { useNavigate } from "react-router";
 import { sendPasswordResetEmail } from "firebase/auth";
 import "./Signin.css";
 import Model from "shared/Model";
+import { useTranslation } from "react-i18next";
 
 export default function Signin() {
   const [email, setEmail] = useState("");
@@ -18,6 +19,7 @@ export default function Signin() {
   const [reset, setReset] = useState(false);
   const [showModel, setShowModel] = useState(false);
   const [resetPassword, setResetPassword] = useState("");
+  const { t } = useTranslation();
   let navigate = useNavigate();
 
   const signInBTN = (eo) => {
@@ -90,7 +92,7 @@ export default function Signin() {
             }}
             type="email"
             required
-            placeholder="Enter Your Email"
+            placeholder={t('email')}
           />
 
           <input
@@ -99,18 +101,18 @@ export default function Signin() {
             }}
             type="password"
             required
-            placeholder="Password"
+            placeholder={t('pass')}
           />
 
           <button
             onClick={(eo) => {
               signInBTN(eo);
             }}>
-            Sign in
+            {t('signin')}
           </button>
 
           <p className="account">
-            If you don't have account<Link to="/Signup">Sign up</Link> now
+            {t('donthaveaccount')} <Link to="/Signup">{t('signup')}</Link> {t('now')}
           </p>
 
           {error && <p>{messageError}</p>}
@@ -120,7 +122,7 @@ export default function Signin() {
             onClick={() => {
               setShowModel(true);
             }}>
-            reset password
+            {t('resetpass')}
           </p>
         </form>
 
@@ -131,19 +133,19 @@ export default function Signin() {
             setResetPassword(eo.target.value);
           }}
           type="email"
-          placeholder="Email"
+          placeholder={t('email')}
           required/>
 
         <button
           onClick={(eo) => {
             resetPassBTN(eo);
           }}>
-          Reset Password
+          {t('resetpass')}
         </button>
 
         {reset && (
           <p className="reset-email">
-            please check your email to reset password
+            {t('please check your email to reset password')}
           </p>
         )} 
         </Model>)}

@@ -1,9 +1,8 @@
-// @ts-ignore
 import "./Footer.css";
 import { useTranslation } from "react-i18next";
 
 export default function Footer() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   return (
     <div className="footer">
       <footer className="comp">

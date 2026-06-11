@@ -6,18 +6,22 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
+import { useTranslation } from "react-i18next";
 
 export default function Framework() {
   const [user, loading, error] = useAuthState(auth);
+  const { t } = useTranslation();
+  
   let navigate = useNavigate();
 
   useEffect(() => {
     if (!user && !loading) {
       navigate("/");
     }
-    // @ts-ignore
-    if (!user.emailVerified) {
-      navigate("/");
+    if (user) {
+      if (!user.emailVerified) {
+        navigate("/");
+      }
     }
   });
 
@@ -53,7 +57,7 @@ export default function Framework() {
             <title>Framework Page</title>
           </Helmet>
           <Header />
-          <Content data="Framework"/>
+          <Content data={t('framework')} />
           <Footer />
         </>
       );

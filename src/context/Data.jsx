@@ -1,5 +1,6 @@
 import { createContext, useReducer } from "react";
 
+// @ts-ignore
 const Data = createContext();
 const initialData = {theme: localStorage.getItem("theme") === null ? "light" : localStorage.getItem("theme")};
 const reducer = (state, action) => {

@@ -1,10 +1,11 @@
 import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
 import { db } from "../firebase/Config";
+import { useTranslation } from "react-i18next";
 
-// @ts-ignore
 export default function ButtonSection({ user, id, deleteBTN }) {
   const [value, loading, error] = useCollection(collection(db, user.uid));
+  const { t } = useTranslation();
 
   if (loading) {
     return (
@@ -35,7 +36,7 @@ export default function ButtonSection({ user, id, deleteBTN }) {
               deleteBTN();
             }}
           >
-            Delete Task
+            {t('deletetask')}
           </button>
         </div>
       </div>

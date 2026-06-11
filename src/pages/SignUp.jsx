@@ -1,3 +1,4 @@
+// @ts-nocheck
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import { Helmet } from "react-helmet-async";
@@ -10,6 +11,7 @@ import { updateProfile } from "firebase/auth";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { sendEmailVerification } from "firebase/auth";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function SignUp() {
   const [user, loading, error] = useAuthState(auth);
@@ -19,6 +21,7 @@ export default function SignUp() {
   const [url, setUrl] = useState("");
   const [errors, setErrors] = useState(false);
   const [messageError, setMessageError] = useState("");
+  const { t } = useTranslation();
   let navigate = useNavigate();
 
   useEffect(() => {
@@ -88,7 +91,7 @@ export default function SignUp() {
       <div>
         <Header />
         <main>
-          <p>Error: {error}</p>
+          <p>Error: {error.message}</p>
         </main>
         <Footer />
       </div>
@@ -104,7 +107,7 @@ export default function SignUp() {
           <main>
 
             <div>
-              <p>We Send You an Email to verify your account</p>
+              <p>{t("We Send You an Email to verify your account")}</p>
 
               <button
                 onClick={() => {
@@ -141,7 +144,7 @@ export default function SignUp() {
         <main>
 
           <form>
-            <p>Create a new account</p>
+            <p>{t("Create a new account")}</p>
 
             <input
               onChange={(eo) => {
@@ -149,7 +152,7 @@ export default function SignUp() {
               }}
               type="text"
               required
-              placeholder="Username"
+              placeholder={t('username')}
             />
 
             <input
@@ -158,7 +161,7 @@ export default function SignUp() {
               }}
               type="email"
               required
-              placeholder="Enter Your Email"
+              placeholder={t('email')}
             />
 
             <input
@@ -167,7 +170,7 @@ export default function SignUp() {
               }}
               type="password"
               required
-              placeholder="Password"
+              placeholder={t('pass')}
             />
 
             <input
@@ -176,15 +179,15 @@ export default function SignUp() {
               }}
               type="url"
               required
-              placeholder="Put Your Photo url"
+              placeholder={t("Put Your Photo url")}
             />
 
             <button onClick={(eo) => {
               signUpBTN(eo);
-            }}>Sign up</button>
+            }}>{t('signup')}</button>
 
             <p className="account">
-              If you have account<Link to="/Signin">Sign in</Link> now
+              {t('If you have account')} <Link to="/Signin">{t('signin')}</Link> {t('now')}
             </p>
 
             {errors && <p>{messageError}</p>}

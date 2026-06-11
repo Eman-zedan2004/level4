@@ -6,11 +6,11 @@ import { useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth, db } from "../firebase/Config";
 import Footer from "components/Footer";
-// @ts-ignore
 import "./Tasks.css";
 import { doc, setDoc } from "firebase/firestore";
 import TaskModel from "./TaskModel";
 import AllTaskSection from "./AllTaskSection";
+import { useTranslation } from "react-i18next";
 
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
@@ -20,6 +20,7 @@ export default function Tasks() {
   const [title, setTitle] = useState("");
   const [showLoading, setShowLoading] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
+  const { t } = useTranslation();
 
   const addBTN = (eo) => {
     eo.preventDefault();
@@ -124,7 +125,7 @@ export default function Tasks() {
                   }}
                   className="add-button"
                 >
-                  Add Task <i className="fas fa-plus"></i>
+                  {t('addTask')} <i className="fas fa-plus"></i> 
                 </button>
                 {showModel && (
                   <TaskModel
@@ -143,7 +144,7 @@ export default function Tasks() {
                   className="success-massege"
                   style={{ right: showMessage ? "10vw" : "100vw" }}
                 >
-                  Task added successfully <i className="fa-solid fa-check"></i>
+                  {t('success')}<i className="fa-solid fa-check"></i>
                 </p>
               </section>
               

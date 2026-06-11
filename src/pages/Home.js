@@ -5,9 +5,11 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/Config';
 import { Link } from "react-router-dom";
 import { sendEmailVerification } from "firebase/auth";
+import { useTranslation } from "react-i18next";
 
 export default function Home() {
   const [user, loading, error] = useAuthState(auth);
+  const { t } = useTranslation();
 
   if (loading) {
     return (
@@ -34,7 +36,7 @@ export default function Home() {
       <div>
         <Header />
         <main className="auth">
-          <p><Link to="/Signin">Sign in </Link>to continue</p>
+          <p><Link to="/Signin">{t("signin")} </Link> {t("to continue")}</p>
         </main>
         <Footer />
       </div>
@@ -50,6 +52,7 @@ export default function Home() {
             <div>
               <p>We Send You an Email to verify your account</p>
               <button onClick={() => {
+                // @ts-ignore
                 sendEmailVerification(auth.currentUser)
                 .then(() => {
                 console.log("send again");
@@ -71,10 +74,10 @@ export default function Home() {
         <Header />
         <main className="hero-section">
           <div className="hero-text">
-            <h2>Start your journey with Web Development</h2>
-            <p>Learn step-by-step and build real projects.</p>
+            <h2>{t('startjourney')}</h2>
+            <p>{t('learn')}</p>
             <a href="www" className="hero-btn">
-              Start Learning
+              {t('start')}
             </a>
           </div>
           <img

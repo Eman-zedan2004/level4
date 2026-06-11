@@ -4,7 +4,9 @@
     "jsx": "react-jsx",
     "baseUrl": "src",
     "ignoreDeprecations": "6.0",
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "noUncheckedSideEffectImports": false,
+    "noImplicitAny": false
   },
   "include": [
     "src"

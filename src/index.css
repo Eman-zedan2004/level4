@@ -155,20 +155,20 @@ form p{
 .delete {
   margin-top: 25px;
   background-color: red;
-  padding: 7px;
+  padding: 8px 10px;
   font-size: 15px;
   border-radius: 2px;
   border-color: red;
   line-height: 1.5;
-  width: 50%;
+  width: fit-content;
 }
 
 .delete:hover {
   color: #000000;
 }
 
-/* .light p, span {
+.light p, span {
   color: #000000;
-} */
+}
 
 

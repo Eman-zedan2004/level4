@@ -1,4 +1,4 @@
-// @ts-nocheck
+import { useTranslation } from "react-i18next";
 import ReactLoading from "react-loading";
 import Model from "shared/Model";
 
@@ -13,6 +13,8 @@ export default function TaskModel({
   array,
   showLoading,
 }) {
+  const { t } = useTranslation();
+  
   return (
     <Model closeModel={closeModel}>
       <div className="task-model">
@@ -21,7 +23,7 @@ export default function TaskModel({
             titleInput(eo);
           }}
           type="text"
-          placeholder="task"
+          placeholder={t('task')}
           required
           value={title}
         />
@@ -31,7 +33,7 @@ export default function TaskModel({
               detailsInput(eo);
             }}
             type="text"
-            placeholder="sub task"
+            placeholder={t('subtask')}
             value={subTask}
             required
           />
@@ -40,7 +42,7 @@ export default function TaskModel({
               addBTN(eo);
             }}
           >
-            add
+            {t('add')}
           </button>
         </div>
         {array.map((item) => (
@@ -59,7 +61,7 @@ export default function TaskModel({
               width={20}
             />
           ) : (
-            "Submit"
+            t('submit')
           )}
         </button>
       </div>
