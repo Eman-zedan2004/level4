@@ -41,9 +41,9 @@ export default function Basic() {
 
   if (loading) {
     return (
-      <div>
+      <div className="page">
         <Header />
-        <main>
+        <main className="content">
           <p>Loading...</p>
         </main>
         <Footer />
@@ -66,15 +66,15 @@ export default function Basic() {
   if (user) {
     if (user.emailVerified) {
       return (
-        <>
+        <div className="page">
           <Helmet>
-            <title>Basic Page</title>
+            <title>Profile Page</title>
             <meta name="description" content="Basic Page" />
           </Helmet>
 
           <Header />
 
-          <main>
+          <main className="content">
             <div className="basic-page">
               <p>{t('username')}: {user.displayName}</p>
 
@@ -111,7 +111,7 @@ export default function Basic() {
 
           {/* <Content data="Basic"/> */}
           <Footer />
-        </>
+        </div>
       );
     }
   }

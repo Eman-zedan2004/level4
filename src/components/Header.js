@@ -71,8 +71,8 @@ export default function Header() {
         )}
         {user && (
           <li className="main-list">
-            <NavLink className="main-link" to="/Framework">
-              {t('framework')}
+            <NavLink className="main-link" to="/Resources">
+              {t('resources')}
             </NavLink>
           </li>
         )}

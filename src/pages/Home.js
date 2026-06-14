@@ -13,9 +13,9 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div>
+      <div className="page">
         <Header />
-        <main><p>Loading...</p></main>
+        <main className="content"><p>Loading...</p></main>
         <Footer />
       </div>
     );
@@ -33,9 +33,9 @@ export default function Home() {
 
   if (!user) {
     return (
-      <div>
+      <div className="page">
         <Header />
-        <main className="auth">
+        <main className="auth content">
           <p><Link to="/Signin">{t("signin")} </Link> {t("to continue")}</p>
         </main>
         <Footer />
@@ -46,9 +46,9 @@ export default function Home() {
   if (user) {
     if (!user.emailVerified) {
       return(
-        <div>
+        <div className="page">
           <Header />
-          <main>
+          <main className="content">
             <div>
               <p>We Send You an Email to verify your account</p>
               <button onClick={() => {
@@ -67,18 +67,18 @@ export default function Home() {
     
     if (user.emailVerified) {
       return (
-        <div>
+        <div className="page">
         <Helmet>
           <title>Home Page</title>
         </Helmet>
         <Header />
-        <main className="hero-section">
+        <main className="hero-section content">
           <div className="hero-text">
             <h2>{t('startjourney')}</h2>
             <p>{t('learn')}</p>
-            <a href="www" className="hero-btn">
+            <Link to="/Resources" className="hero-btn">
               {t('start')}
-            </a>
+            </Link>
           </div>
           <img
             src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop"

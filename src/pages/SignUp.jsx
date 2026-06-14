@@ -76,9 +76,9 @@ export default function SignUp() {
 
   if (loading) {
     return (
-      <div>
+      <div className="page">
         <Header />
-        <main>
+        <main className="content">
           <p>Loading...</p>
         </main>
         <Footer />
@@ -101,10 +101,10 @@ export default function SignUp() {
   if (user) {
     if (!user.emailVerified) {
       return (
-        <div>
+        <div className="page">
           <Header />
 
-          <main>
+          <main className="content">
 
             <div>
               <p>{t("We Send You an Email to verify your account")}</p>
@@ -133,7 +133,7 @@ export default function SignUp() {
 
   if (!user) {
     return (
-      <div>
+      <div className="page">
 
         <Helmet>
           <title>Sign Up Page</title>
@@ -141,7 +141,7 @@ export default function SignUp() {
 
         <Header />
 
-        <main>
+        <main className="content">
 
           <form>
             <p>{t("Create a new account")}</p>

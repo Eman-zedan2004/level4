@@ -5,7 +5,7 @@
   "lang": "Langue",
   "tasks": "Tâches",
   "profile": "Profil",
-  "framework": "Cadre",
+  "resources": "ressources",
   "deleteaccount": "Supprimer le compte",
   "username": "Nom d'utilisateur",
   "email": "E-mail",
@@ -41,5 +41,10 @@
   "Create a new account": "Créer un nouveau compte",
   "We Send You an Email to verify your account": "Nous vous avons envoyé un e-mail pour vérifier votre compte",
   "Send Again": "Envoyer à nouveau",
-  "to continue": "continuer"
+  "to continue": "continuer",
+  "resources title": "Ressources de programmation utiles",
+  "visit website": "Visitez le site Web",
+  "elzero desc": "La meilleure chaîne arabe pour apprendre les feuilles de route du développement web avec des défis pratiques.",
+  "w3schools desc": "La référence numéro un mondiale pour les débutants souhaitant apprendre et tester le code HTML, CSS et JS.",
+  "mdn desc": "La documentation web officielle, excellente pour approfondir les concepts JavaScript."
 }

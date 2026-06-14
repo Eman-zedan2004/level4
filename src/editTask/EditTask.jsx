@@ -53,9 +53,9 @@ export default function EditTask() {
 
   if (loading) {
     return (
-      <div>
+      <div className="page">
         <Header />
-        <main>
+        <main className="content">
           <p>Loading...</p>
         </main>
         <Footer />
@@ -77,17 +77,17 @@ export default function EditTask() {
   if (user) {
     if (user.emailVerified) {
       return (
-        <div>
+        <div className="page">
           <Helmet>
             <title>Home Page</title>
           </Helmet>
           <Header />
           {showData ? (
-            <main>
+            <main className="content">
               <p>Waiting deleting...</p>
             </main>
           ) : (
-            <div className="edit-task">
+            <div className="edit-task content">
               {/* title */}
               <TitleSection user={user} id={stringId} titleInput={titleInput} />
               {/* sub task */}

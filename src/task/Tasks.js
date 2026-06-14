@@ -80,9 +80,9 @@ export default function Tasks() {
 
   if (loading) {
     return (
-      <div>
+      <div className="page">
         <Header />
-        <main>
+        <main className="content">
           <p>Loading...</p>
         </main>
         <Footer />
@@ -105,12 +105,12 @@ export default function Tasks() {
   if (user) {
     if (user.emailVerified) {
       return (
-        <>
+        <div className="page">
           <Helmet>
             <title>Tasks Page</title>
           </Helmet>
           <Header />
-          <main className="task">
+          <main className="task content">
             <section className="flex layout">
 
               {/* all tasks */}
@@ -151,7 +151,7 @@ export default function Tasks() {
             </section>
           </main>
           <Footer />
-        </>
+        </div>
       );
     }
   }

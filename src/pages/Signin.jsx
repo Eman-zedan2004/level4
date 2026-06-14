@@ -75,7 +75,7 @@ export default function Signin() {
   }
 
   return (
-    <div>
+    <div className="page sign-in">
 
       <Helmet>
         <title>Sign In Page</title>
@@ -83,7 +83,7 @@ export default function Signin() {
 
       <Header />
 
-      <main>
+      <main className="content">
 
         <form>
           <input

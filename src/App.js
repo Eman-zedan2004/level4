@@ -1,7 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Home from './pages/Home';
 import Basic from './pages/Basic';
-import Framework from './pages/Framework';
 import Tasks from './task/Tasks';
 import { useContext, useEffect } from "react";
 import Data from './context/Data';
@@ -10,6 +9,7 @@ import Signin from './pages/Signin';
 import Error404 from './pages/Error404';
 import EditTask from './editTask/EditTask.jsx';
 import { useTranslation } from 'react-i18next';
+import Resources from './pages/Resources';
 
 const router = createBrowserRouter([
   {
@@ -30,8 +30,8 @@ const router = createBrowserRouter([
     element: <Basic />,
   },
   {
-    path: "/Framework",
-    element: <Framework />,
+    path: "/Resources",
+    element: <Resources />,
   },
   
   {
